@@ -1,0 +1,407 @@
+/* Seeky Desktop — the Seeky look on Windows: dark (gold) and light (sage) themes. */
+.root-pane.dark { -seeky-well: #2f2f2f; -seeky-glass: rgba(255,255,255,0.05); -seeky-lens: rgba(255,255,255,0.15); -seeky-rim: rgba(255,255,255,0.30); -seeky-rim-low: rgba(255,255,255,0.05); -seeky-shade: rgba(0,0,0,0.45); -seeky-bg: #1c1c1c; -seeky-surface: #262626; -seeky-raised: #2f2f2f; -seeky-ink: #eeeae2; -seeky-muted: #a8a39a; -seeky-accent: #d6b24c; -seeky-on-accent: #1c1c1c; -seeky-line: #3a3a3a; }
+.root-pane.light { -seeky-well: #ece8df; -seeky-glass: rgba(255,255,255,0.62); -seeky-lens: rgba(255,255,255,0.97); -seeky-rim: rgba(255,255,255,0.95); -seeky-rim-low: rgba(255,255,255,0.20); -seeky-shade: rgba(0,0,0,0.13); -seeky-bg: #f2eee6; -seeky-surface: #fbf8f2; -seeky-raised: #ffffff; -seeky-ink: #23231f; -seeky-muted: #6b675e; -seeky-accent: #3d5a40; -seeky-on-accent: #ffffff; -seeky-line: #ddd6c8; }
+
+.root-pane { -fx-background-color: -seeky-bg; -fx-font-family: "Segoe UI", "Roboto", "Arial"; -fx-font-size: 14px; }
+.root-pane .label, .root-pane .radio-button, .root-pane .check-box { -fx-text-fill: -seeky-ink; }
+.nav { -fx-background-color: -seeky-surface; -fx-border-color: transparent -seeky-line transparent transparent; }
+.brand { -fx-font-family: "Georgia", "Cambria", serif; -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: -seeky-accent !important; }
+.nav-item { -fx-background-color: transparent; -fx-text-fill: -seeky-ink; -fx-font-size: 14.5px; -fx-padding: 10 14; -fx-background-radius: 12; -fx-cursor: hand; }
+.nav-item:hover { -fx-background-color: -seeky-raised; }
+.nav-item.selected { -fx-background-color: -seeky-accent; -fx-text-fill: -seeky-on-accent; }
+.nav-item.selected .icon { -fx-stroke: -seeky-on-accent; }
+.icon { -fx-fill: transparent; -fx-stroke: -seeky-ink; -fx-stroke-width: 1.5; -fx-stroke-line-cap: round; -fx-stroke-line-join: round; }
+.page { -fx-background-color: -seeky-bg; }
+.page-scroll, .page-scroll > .viewport { -fx-background-color: -seeky-bg; -fx-background: -seeky-bg; }
+.title { -fx-font-family: "Georgia", "Cambria", serif; -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: -seeky-ink; }
+.heading { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -seeky-ink; }
+.muted { -fx-text-fill: -seeky-muted !important; -fx-font-size: 13px; }
+.body { -fx-text-fill: -seeky-ink; -fx-font-size: 14.5px; }
+.card { -fx-background-color: -seeky-surface; -fx-background-radius: 18; -fx-border-color: -seeky-line; -fx-border-radius: 18; -fx-border-width: 1; }
+.tile { -fx-cursor: hand; }
+.tile:hover { -fx-background-color: -seeky-raised; -fx-border-color: -seeky-accent; }
+.badge { -fx-background-color: -seeky-raised; -fx-background-radius: 14; }
+.badge .icon { -fx-stroke: -seeky-accent; }
+.button { -fx-cursor: hand; -fx-background-radius: 12; -fx-padding: 8 16; -fx-font-size: 13.5px; }
+.button.primary { -fx-background-color: -seeky-accent; -fx-text-fill: -seeky-on-accent; -fx-font-weight: bold; }
+.button.primary .icon { -fx-stroke: -seeky-on-accent; }
+.button.secondary, .root-pane .button, .root-pane .menu-button, .root-pane .combo-box, .root-pane .spinner { -fx-background-color: -seeky-raised; -fx-text-fill: -seeky-ink; -fx-border-color: -seeky-line; -fx-border-radius: 12; -fx-background-radius: 12; }
+.button.primary { -fx-border-color: transparent; }
+.button.round { -fx-background-radius: 22; -fx-border-radius: 22; -fx-padding: 8; }
+.root-pane .text-field, .root-pane .text-area, .root-pane .password-field { -fx-background-color: -seeky-surface; -fx-text-fill: -seeky-ink; -fx-prompt-text-fill: -seeky-muted; -fx-border-color: -seeky-line; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 9 12; -fx-highlight-fill: -seeky-accent; -fx-highlight-text-fill: -seeky-on-accent; }
+.root-pane .text-area .content { -fx-background-color: -seeky-surface; }
+.root-pane .combo-box .list-cell, .root-pane .menu-button .label { -fx-text-fill: -seeky-ink; }
+.root-pane .list-view, .root-pane .table-view { -fx-background-color: -seeky-surface; -fx-border-color: -seeky-line; -fx-background-radius: 12; -fx-border-radius: 12; }
+.root-pane .list-cell, .root-pane .table-row-cell { -fx-background-color: -seeky-surface; -fx-text-fill: -seeky-ink; }
+.root-pane .list-cell:selected, .root-pane .table-row-cell:selected { -fx-background-color: -seeky-accent; -fx-text-fill: -seeky-on-accent; }
+.root-pane .table-row-cell .text { -fx-fill: -seeky-ink; }
+.root-pane .table-row-cell:selected .text { -fx-fill: -seeky-on-accent; }
+.root-pane .column-header, .root-pane .column-header-background { -fx-background-color: -seeky-raised; }
+.root-pane .column-header .label { -fx-text-fill: -seeky-muted; }
+.root-pane .tool-bar { -fx-background-color: -seeky-surface; -fx-background-radius: 12; }
+.root-pane .split-pane { -fx-background-color: -seeky-line; -fx-padding: 0; }
+.root-pane .progress-bar .bar { -fx-background-color: -seeky-accent; -fx-background-radius: 6; }
+.root-pane .progress-bar .track { -fx-background-color: -seeky-raised; -fx-background-radius: 6; }
+.root-pane .slider .thumb { -fx-background-color: -seeky-accent; }
+.root-pane .slider .track { -fx-background-color: -seeky-raised; }
+.status { -fx-background-color: -seeky-surface; -fx-text-fill: -seeky-muted !important; -fx-font-size: 12px; }
+.scripture .verse-number { -fx-fill: -seeky-accent; -fx-font-size: 12px; -fx-font-weight: bold; }
+.scripture .verse-text { -fx-fill: -seeky-ink; -fx-font-family: "Georgia", "Cambria", serif; -fx-font-size: 19px; }
+.scripture .verse-text:hover { -fx-fill: -seeky-accent; -fx-cursor: hand; }
+.result { -fx-padding: 8 12; -fx-background-color: -seeky-surface; -fx-background-radius: 10; -fx-cursor: hand; }
+.result:hover { -fx-background-color: -seeky-raised; }
+.day, .day-done { -fx-background-radius: 20; -fx-font-weight: bold; }
+.day { -fx-background-color: -seeky-raised; -fx-text-fill: -seeky-muted !important; }
+.day-done { -fx-background-color: -seeky-accent; -fx-text-fill: -seeky-on-accent !important; }
+.clock { -fx-text-fill: -seeky-accent !important; -fx-font-size: 22px; }
+.note-title { -fx-font-size: 20px; -fx-font-weight: bold; }
+.note-body { -fx-font-family: "Cascadia Code", "Consolas", monospace; -fx-font-size: 14.5px; }
+.dialog-pane { -fx-background-color: -seeky-surface; }
+.dialog-pane .label { -fx-text-fill: -seeky-ink; }
+.dialog-pane .header-panel { -fx-background-color: -seeky-raised; }
+
+/* Regras mais específicas que ".root-pane .button" (vêm depois de propósito). */
+.root-pane .button.nav-item { -fx-background-color: transparent; -fx-border-color: transparent; -fx-text-fill: -seeky-ink; }
+.root-pane .button.nav-item:hover { -fx-background-color: -seeky-raised; }
+.root-pane .button.nav-item.selected { -fx-background-color: -seeky-accent; -fx-text-fill: -seeky-on-accent; }
+.root-pane .button.primary, .dialog-pane .button.primary { -fx-background-color: -seeky-accent; -fx-text-fill: -seeky-on-accent; -fx-border-color: transparent; }
+.root-pane .button.primary:hover { -fx-opacity: 0.9; }
+.root-pane .combo-box > .list-cell, .root-pane .combo-box > .list-cell:selected { -fx-background-color: transparent; -fx-text-fill: -seeky-ink; }
+.root-pane .combo-box-popup .list-view .list-cell { -fx-background-color: -seeky-surface; -fx-text-fill: -seeky-ink; }
+.root-pane .combo-box-popup .list-view .list-cell:hover, .root-pane .combo-box-popup .list-view .list-cell:selected { -fx-background-color: -seeky-accent; -fx-text-fill: -seeky-on-accent; }
+
+/* Janela própria: barra de título, botões e moldura. */
+.root-pane.window { -fx-border-color: -seeky-line; -fx-border-width: 1; }
+.title-bar { -fx-background-color: -seeky-bg; }
+.window-button { -fx-background-color: transparent; -fx-border-color: transparent; -fx-background-radius: 0; -fx-border-radius: 0; -fx-padding: 0; -fx-min-width: 46; -fx-pref-width: 46; -fx-min-height: 34; -fx-pref-height: 34; -fx-cursor: default; }
+.root-pane .button.window-button { -fx-background-color: transparent; -fx-border-color: transparent; -fx-background-radius: 0; -fx-border-radius: 0; }
+.root-pane .button.window-button:hover { -fx-background-color: -seeky-raised; }
+.root-pane .button.window-button.close:hover { -fx-background-color: #c42b1c; }
+.root-pane .button.window-button.close:hover .icon { -fx-stroke: white; }
+.window-button .icon { -fx-stroke-width: 2.4; }
+/* Aviso no canto (substitui a barra de estado). */
+.toast { -fx-background-color: -seeky-raised; -fx-text-fill: -seeky-ink !important; -fx-background-radius: 12; -fx-border-color: -seeky-line; -fx-border-radius: 12; -fx-font-size: 13px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.28), 18, 0, 0, 4); }
+/* Menus com destaque (Seeky IA) e botões de cor. */
+.root-pane .menu-button.primary { -fx-background-color: -seeky-accent; -fx-border-color: transparent; }
+.root-pane .menu-button.primary > .label, .root-pane .menu-button.primary .label { -fx-text-fill: -seeky-on-accent; -fx-font-weight: bold; }
+.root-pane .menu-button.primary .icon, .root-pane .menu-button.primary .arrow { -fx-stroke: -seeky-on-accent; -fx-background-color: -seeky-on-accent; }
+.root-pane .button.dot { -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 2; -fx-background-radius: 20; }
+.root-pane .button.dot:hover { -fx-background-color: -seeky-raised; }
+.selection-bar { -fx-background-color: -seeky-surface; -fx-background-radius: 16; -fx-border-color: -seeky-line; -fx-border-radius: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 20, 0, 0, 6); }
+/* Foco */
+.focus-clock { -fx-font-size: 56px; -fx-font-weight: bold; -fx-text-fill: -seeky-ink !important; -fx-font-family: "Segoe UI", "Roboto", sans-serif; }
+.focus-track { -fx-fill: transparent; -fx-stroke: -seeky-raised; -fx-stroke-width: 12; }
+.focus-ring { -fx-fill: transparent; -fx-stroke: -seeky-accent; -fx-stroke-width: 12; -fx-stroke-line-cap: round; }
+.focus-chip { -fx-background-color: -seeky-accent; -fx-text-fill: -seeky-on-accent !important; -fx-background-radius: 12; -fx-padding: 3 12; -fx-font-weight: bold; -fx-cursor: hand; }
+.focus-bar { -fx-background-color: -seeky-raised; -fx-background-radius: 8; -fx-border-color: -seeky-line; -fx-border-radius: 8; }
+.focus-bar-today { -fx-background-color: -seeky-accent; -fx-background-radius: 8; }
+/* Barras de deslocamento finas, na cor do tema. */
+/* 5.57: a scroll bar you can see and grab, at the right edge of every list and page */
+.root-pane .scroll-bar, .dialog-pane .scroll-bar { -fx-background-color: transparent; -fx-padding: 2; }
+.root-pane .scroll-bar:vertical, .dialog-pane .scroll-bar:vertical { -fx-pref-width: 14; -fx-min-width: 14; }
+.root-pane .scroll-bar:horizontal, .dialog-pane .scroll-bar:horizontal { -fx-pref-height: 14; -fx-min-height: 14; }
+.root-pane .scroll-bar .track, .dialog-pane .scroll-bar .track { -fx-background-color: -seeky-raised; -fx-background-radius: 7; -fx-border-color: transparent; }
+.root-pane .scroll-bar .thumb, .dialog-pane .scroll-bar .thumb { -fx-background-color: -seeky-muted; -fx-background-radius: 6; -fx-opacity: 0.75; }
+.root-pane .scroll-bar .thumb:hover, .root-pane .scroll-bar .thumb:pressed, .dialog-pane .scroll-bar .thumb:hover, .dialog-pane .scroll-bar .thumb:pressed { -fx-background-color: -seeky-accent; -fx-opacity: 1; }
+.root-pane .scroll-bar .increment-button, .root-pane .scroll-bar .decrement-button, .dialog-pane .scroll-bar .increment-button, .dialog-pane .scroll-bar .decrement-button { -fx-padding: 0; -fx-background-color: transparent; }
+.root-pane .scroll-bar .increment-arrow, .root-pane .scroll-bar .decrement-arrow, .dialog-pane .scroll-bar .increment-arrow, .dialog-pane .scroll-bar .decrement-arrow { -fx-padding: 0; -fx-shape: " "; }
+.root-pane .scroll-pane > .corner { -fx-background-color: transparent; }
+/* Caixas de escolha editáveis. */
+.root-pane .combo-box .arrow-button { -fx-background-color: transparent; }
+.root-pane .combo-box .arrow { -fx-background-color: -seeky-muted; }
+.root-pane .combo-box .text-field { -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 6 10; }
+.root-pane .menu-button .arrow { -fx-background-color: -seeky-muted; }
+/* Bíblia: títulos de secção e comentários. */
+.scripture .verse-heading { -fx-fill: -seeky-ink; -fx-font-family: "Segoe UI", "Roboto", sans-serif; -fx-font-size: 17px; -fx-font-weight: bold; }
+.scripture .verse-comment { -fx-fill: -seeky-accent; -fx-font-size: 14px; -fx-cursor: hand; }
+.comment-panel { -fx-background-color: -seeky-surface; -fx-background-radius: 18; -fx-border-color: -seeky-line; -fx-border-radius: 18; }
+.root-pane .spinner .increment-arrow-button, .root-pane .spinner .decrement-arrow-button { -fx-background-color: -seeky-raised; }
+.root-pane .spinner .increment-arrow, .root-pane .spinner .decrement-arrow { -fx-background-color: -seeky-muted; }
+.root-pane .spinner .text-field { -fx-background-color: transparent; -fx-border-color: transparent; }
+/* Música e Vídeos */
+.root-pane .toggle-button.chip { -fx-background-color: -seeky-raised; -fx-text-fill: -seeky-ink; -fx-background-radius: 18; -fx-border-color: -seeky-line; -fx-border-radius: 18; -fx-padding: 6 14; -fx-cursor: hand; }
+.root-pane .toggle-button.chip:selected { -fx-background-color: -seeky-accent; -fx-text-fill: -seeky-on-accent; -fx-border-color: transparent; -fx-font-weight: bold; }
+.root-pane .list-view.library-list { -fx-background-color: transparent; -fx-border-color: transparent; }
+.root-pane .list-view.library-list .list-cell { -fx-background-color: transparent; -fx-padding: 6 8; }
+.root-pane .list-view.library-list .list-cell.track-cell:hover { -fx-background-color: -seeky-raised; -fx-background-radius: 12; -fx-cursor: hand; }
+.root-pane .list-view.library-list .list-cell.playing { -fx-background-color: -seeky-raised; -fx-background-radius: 12; }
+.root-pane .list-view.library-list .list-cell:selected { -fx-background-color: transparent; }
+/* 5.56: a selected track is clearly marked (one click selects, a double click plays) */
+/* 6.0 (polish): a thin ring all round instead of a bar on one side, so the row does not move to the right */
+.root-pane .list-view.library-list .list-cell.track-cell:selected, .root-pane .list-view.library-list .list-cell.track-cell:selected:hover { -fx-background-color: -seeky-accent, -seeky-raised; -fx-background-insets: 0, 1.5; -fx-background-radius: 12, 10.5; -fx-border-color: transparent; }
+.root-pane .selection-row { -fx-background-color: -seeky-raised; -fx-background-radius: 12; -fx-padding: 8 12; }
+.root-pane .button.heart { -fx-background-color: transparent; -fx-border-color: transparent; -fx-text-fill: -seeky-accent; -fx-font-size: 18px; -fx-padding: 2 8; }
+.now-playing { -fx-background-color: -seeky-surface; -fx-background-radius: 18; -fx-border-color: -seeky-line; -fx-border-radius: 18; }
+.root-pane .hyperlink.link { -fx-text-fill: -seeky-accent; -fx-border-color: transparent; }
+/* Livros: estante de vidro (5.91), capas, grelha e lista. */
+.bookcase { -fx-background-color: -seeky-surface; -fx-background-radius: 20; -fx-border-color: -seeky-line; -fx-border-radius: 20; -fx-padding: 6 0 10 0; }
+.plank { -fx-background-color: linear-gradient(to bottom, derive(-seeky-line, 55%), -seeky-line); -fx-background-radius: 4; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.28), 9, 0, 0, 4); }
+.shelf-book { -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.32), 9, 0, 1, 2); }
+.cover { -fx-background-radius: 5; }
+.cover-badge { -fx-background-color: rgba(0,0,0,0.65); -fx-text-fill: white !important; -fx-background-radius: 8; -fx-padding: 1 6; -fx-font-size: 11px; -fx-font-weight: bold; }
+.root-pane .progress-bar.thin .bar { -fx-background-insets: 0; -fx-padding: 2; }
+.root-pane .progress-bar.thin .track { -fx-background-insets: 0; }
+.caps { -fx-font-size: 11px; -fx-font-weight: bold; }
+/* Modo Flash: botão flutuante e painel. */
+.flash-bubble { -fx-background-color: -seeky-accent; -fx-background-radius: 100; -fx-cursor: hand; } /* 5.74: sem sombra */
+.flash-bubble .icon { -fx-stroke: -seeky-on-accent; -fx-stroke-width: 2.4; }
+
+.flash-panel { -fx-background-color: -seeky-bg; -fx-background-radius: 0; -fx-border-color: -seeky-accent; -fx-border-width: 1; -fx-border-radius: 0; } /* 5.78: janela opaca, mais rápida */
+.flash-field { -fx-background-color: -seeky-surface; -fx-background-radius: 16; -fx-border-color: -seeky-line; -fx-border-radius: 16; }
+.flash-field .icon { -fx-stroke: -seeky-accent; }
+.root-pane .text-field.flash-input { -fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 15px; }
+.root-pane .toggle-button.chip.small { -fx-padding: 5 9; -fx-font-size: 12.5px; }
+/* Telemóvel: código de emparelhamento. */
+.pair-code { -fx-font-size: 46px; -fx-font-weight: bold; -fx-text-fill: -seeky-accent !important; -fx-font-family: "Consolas", "Cascadia Mono", monospace; -fx-padding: 4 0; }
+/* Caixas de seleção, datas e respostas dos cartões. */
+.root-pane .check-box .box, .dialog-pane .check-box .box { -fx-background-color: -seeky-raised; -fx-border-color: -seeky-muted; -fx-border-radius: 5; -fx-background-radius: 5; }
+.root-pane .check-box:selected .box, .dialog-pane .check-box:selected .box { -fx-background-color: -seeky-accent; -fx-border-color: -seeky-accent; }
+.root-pane .check-box:selected .mark, .dialog-pane .check-box:selected .mark { -fx-background-color: -seeky-on-accent; }
+.dialog-pane .date-picker .arrow-button { -fx-background-color: -seeky-raised; }
+.study-answer { -fx-font-size: 18px; }
+/* 5.51 · Seeky IA */
+.doc-chip { -fx-background-color: -seeky-raised; -fx-background-radius: 16; -fx-padding: 4 6 4 12; -fx-border-color: -seeky-line; -fx-border-radius: 16; }
+.root-pane .button.flat { -fx-background-color: transparent; -fx-padding: 2 6; -fx-text-fill: -seeky-muted; }
+.root-pane .button.flat:hover { -fx-text-fill: -seeky-ink; }
+.accent-label { -fx-text-fill: -seeky-accent !important; -fx-font-weight: bold; -fx-font-size: 12.5px; }
+.card.bubble-me { -fx-background-color: -seeky-raised; }
+.root-pane .menu-button.primary { -fx-background-color: -seeky-accent; -fx-background-radius: 12; -fx-padding: 4 12; }
+.root-pane .menu-button.primary > .label { -fx-text-fill: -seeky-on-accent; -fx-font-weight: bold; }
+.root-pane .menu-button.primary > .arrow-button > .arrow { -fx-background-color: -seeky-on-accent; }
+.root-pane .hyperlink { -fx-text-fill: -seeky-accent; -fx-border-color: transparent; }
+.root-pane .date-picker > .arrow-button { -fx-background-color: -seeky-raised; -fx-background-radius: 0 12 12 0; }
+.root-pane .date-picker > .arrow-button > .arrow { -fx-background-color: -seeky-ink; }
+.course-stripe { -fx-background-color: -seeky-accent; -fx-background-radius: 6; }
+/* 5.55 · botões ligados no leitor (aleatório, repetir) */
+.root-pane .button.on .icon { -fx-stroke: -seeky-accent; }
+.root-pane .button.on { -fx-background-color: -seeky-raised; }
+/* 5.55 · diálogos com o estilo do Seeky (sem a barra branca do Windows) */
+.dialog-pane.seeky-dialog { -fx-background-color: -seeky-surface; -fx-background-radius: 16; -fx-border-color: -seeky-line; -fx-border-radius: 16; -fx-border-width: 1; -fx-padding: 4 6 8 6; }
+.dialog-pane.seeky-dialog > .header-panel { -fx-background-color: transparent; -fx-padding: 18 22 6 22; -fx-cursor: move; }
+.dialog-pane.seeky-dialog > .header-panel .label { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: -seeky-ink; }
+.dialog-pane.seeky-dialog > .content.label { -fx-padding: 6 22 10 22; -fx-text-fill: -seeky-ink; -fx-font-size: 14px; }
+.dialog-pane.seeky-dialog > .content { -fx-padding: 6 22 10 22; }
+.dialog-pane.seeky-dialog > .button-bar > .container { -fx-padding: 6 18 10 18; }
+.dialog-pane.seeky-dialog .button { -fx-background-color: -seeky-raised; -fx-text-fill: -seeky-ink; -fx-background-radius: 12; -fx-padding: 8 16; }
+.dialog-pane.seeky-dialog .button:default { -fx-background-color: -seeky-accent; -fx-text-fill: -seeky-on-accent; -fx-font-weight: bold; }
+
+/* 5.57: the note is one page, written in place */
+.root-pane .note-page { -fx-background-color: -seeky-surface; -fx-background-radius: 16; -fx-border-color: -seeky-line; -fx-border-radius: 16; -fx-padding: 4; }
+.root-pane .note-tools { -fx-background-color: transparent; -fx-padding: 0; }
+.root-pane .note-tools .button, .root-pane .note-tools .menu-button { -fx-padding: 5 10; }
+.root-pane .pdf-passage { -fx-background-color: derive(-seeky-accent, 20%); -fx-opacity: 0.28; -fx-background-radius: 4; -fx-border-color: transparent transparent -seeky-accent transparent; -fx-border-width: 0 0 3 0; }
+.root-pane .pdf-passage:hover { -fx-opacity: 0.5; }
+/* 5.58: words marked and selected on a PDF page */
+.root-pane .pdf-mark { -fx-opacity: 0.42; -fx-background-radius: 3; }
+.root-pane .pdf-mark:hover { -fx-opacity: 0.6; }
+.root-pane .pdf-select { -fx-background-color: -seeky-accent; -fx-opacity: 0.3; -fx-background-radius: 2; }
+.root-pane .resume-card { -fx-background-color: -seeky-raised; }
+/* polish: "Continuar a ler" outlined, so it is never taken for the selected screen */
+.root-pane .button.nav-item.resume { -fx-background-color: transparent; -fx-border-color: -seeky-accent; -fx-border-width: 1; -fx-border-radius: 12; -fx-text-fill: -seeky-ink; }
+.root-pane .button.nav-item.resume:hover { -fx-background-color: -seeky-raised; }
+.root-pane .button.nav-item.resume .icon { -fx-stroke: -seeky-accent; }
+/* 5.59: Seeky IA's answers formatted (no raw ## or *) */
+.root-pane .rich-text { -fx-fill: -seeky-ink; -fx-font-size: 15px; }
+.root-pane .rich-h1 .rich-text { -fx-font-size: 22px; -fx-font-weight: bold; }
+.root-pane .rich-h2 .rich-text { -fx-font-size: 18px; -fx-font-weight: bold; -fx-fill: -seeky-accent; }
+.root-pane .rich-h3 .rich-text, .root-pane .rich-h4 .rich-text { -fx-font-size: 16px; -fx-font-weight: bold; }
+.root-pane .rich-mark { -fx-text-fill: -seeky-accent; -fx-font-size: 15px; -fx-font-weight: bold; }
+.root-pane .rich-done .rich-text { -fx-fill: -seeky-muted; -fx-strikethrough: true; }
+.root-pane .rich-quote { -fx-border-color: transparent transparent transparent -seeky-accent; -fx-border-width: 0 0 0 4; -fx-padding: 4 0 4 14; }
+.root-pane .rich-quote-text .rich-text { -fx-fill: -seeky-muted; -fx-font-style: italic; }
+.root-pane .rich-general { -fx-fill: -seeky-muted; -fx-font-size: 12px; -fx-font-style: italic; }
+.root-pane .rich-highlight { -fx-fill: -seeky-accent; -fx-font-weight: bold; }
+.root-pane .rich-passage { -fx-text-fill: -seeky-accent; -fx-font-size: 15px; -fx-underline: false; -fx-border-color: transparent transparent -seeky-accent transparent; -fx-border-width: 0 0 1 0; -fx-border-style: dotted; }
+.root-pane .rich-passage:hover { -fx-underline: true; }
+.root-pane .rich-table { -fx-hgap: 0; -fx-vgap: 0; }
+.root-pane .rich-head, .root-pane .rich-cell { -fx-border-color: -seeky-line; -fx-border-width: 0.5; -fx-padding: 6 10; }
+.root-pane .rich-head { -fx-background-color: -seeky-raised; }
+.root-pane .rich-th .rich-text { -fx-font-weight: bold; }
+/* 5.59: Procurar no livro */
+.root-pane .pdf-hit { -fx-background-color: #f6d365; -fx-opacity: 0.45; -fx-background-radius: 3; }
+.root-pane .pdf-hit-current { -fx-background-color: -seeky-accent; -fx-opacity: 0.55; -fx-background-radius: 3; -fx-border-color: -seeky-accent; -fx-border-width: 2; -fx-border-radius: 3; }
+.root-pane .book-search { -fx-background-color: -seeky-surface; }
+.root-pane .search-results { -fx-background-color: transparent; -fx-border-color: transparent; }
+.root-pane .search-results .list-cell { -fx-background-color: transparent; -fx-padding: 4 6; -fx-background-radius: 8; }
+.root-pane .search-results .list-cell:selected, .root-pane .search-results .list-cell:hover { -fx-background-color: -seeky-raised; }
+.root-pane .search-match { -fx-fill: -seeky-accent; -fx-font-weight: bold; }
+/* 5.60: the verse found (Flash, Seeky IA, passage window) is marked when the Bible opens */
+.root-pane .verse-target { -fx-fill: -seeky-accent; -fx-font-weight: bold; -fx-underline: true; }
+.root-pane .verse-target-number { -fx-fill: -seeky-accent; }
+
+/* 5.67 · Bíblia com novo visual */
+.root-pane .chapter-book { -fx-text-fill: -seeky-muted; -fx-font-size: 13px; -fx-font-weight: bold; }
+.root-pane .chapter-number { -fx-text-fill: -seeky-accent; -fx-font-family: "Georgia", "Cambria", serif; -fx-font-size: 54px; }
+.root-pane .chapter-of { -fx-text-fill: -seeky-muted; -fx-font-size: 12px; }
+.root-pane .chapter-track { -fx-background-color: -seeky-line; -fx-background-radius: 2; }
+.root-pane .chapter-progress { -fx-background-color: -seeky-accent; -fx-background-radius: 2; }
+.scripture .verse-heading { -fx-fill: -seeky-accent; -fx-font-size: 15px; }
+.scripture .verse-jesus { -fx-fill: #d32f2f; }
+.root-pane .bible-capsule { -fx-background-color: -seeky-raised; -fx-background-radius: 21; -fx-border-color: -seeky-line; -fx-border-radius: 21; -fx-padding: 2 4; }
+.root-pane .bible-capsule .button { -fx-background-color: transparent; -fx-border-color: transparent; -fx-font-weight: bold; -fx-padding: 7 12; }
+.root-pane .bible-capsule-book { -fx-text-fill: -seeky-ink; -fx-font-size: 15px; }
+.root-pane .bible-capsule-chapter { -fx-text-fill: -seeky-accent; -fx-font-size: 15px; }
+.root-pane .bible-grid-head, .bible-grid-head { -fx-text-fill: -seeky-muted; -fx-font-size: 12px; -fx-font-weight: bold; }
+.bible-tile { -fx-background-color: -seeky-raised; -fx-text-fill: -seeky-ink; -fx-background-radius: 12; -fx-padding: 9 8; -fx-cursor: hand; }
+.bible-tile:hover { -fx-background-color: -seeky-line; }
+.bible-tile-on { -fx-background-color: -seeky-accent; -fx-text-fill: -seeky-on-accent; -fx-background-radius: 12; -fx-padding: 9 8; -fx-font-weight: bold; }
+.bible-grid, .bible-grid-scroll, .bible-grid-scroll > .viewport { -fx-background-color: -seeky-surface; }
+
+/* 5.78: menus do botão direito, submenus e dicas com as cores do Seeky (antes ficavam brancos com o texto claro, invisível). */
+.context-menu { -fx-background-color: -seeky-surface; -fx-background-radius: 12; -fx-border-color: -seeky-line; -fx-border-radius: 12; -fx-border-width: 1; -fx-padding: 6; -fx-effect: null; }
+.context-menu .menu-item { -fx-background-color: transparent; -fx-background-radius: 8; -fx-padding: 7 14; }
+.context-menu .menu-item .label { -fx-text-fill: -seeky-ink; -fx-font-size: 13.5px; }
+.context-menu .menu-item .accelerator-text { -fx-text-fill: -seeky-muted; }
+.context-menu .menu-item:focused, .context-menu .menu-item:hover, .context-menu .menu:showing { -fx-background-color: -seeky-accent; }
+.context-menu .menu-item:focused .label, .context-menu .menu-item:hover .label, .context-menu .menu:showing .label,
+.context-menu .menu-item:focused .accelerator-text { -fx-text-fill: -seeky-on-accent; }
+.context-menu .menu-item:focused .icon, .context-menu .menu-item:hover .icon { -fx-stroke: -seeky-on-accent; }
+.context-menu .menu-item:disabled .label { -fx-text-fill: -seeky-muted; -fx-opacity: 0.7; }
+.context-menu .menu > .right-container > .arrow { -fx-background-color: -seeky-muted; }
+.context-menu .menu:showing > .right-container > .arrow, .context-menu .menu:focused > .right-container > .arrow { -fx-background-color: -seeky-on-accent; }
+.context-menu .check-menu-item:checked > .left-container > .check, .context-menu .radio-menu-item:checked > .left-container > .radio { -fx-background-color: -seeky-accent; }
+.context-menu .check-menu-item:focused:checked > .left-container > .check, .context-menu .radio-menu-item:focused:checked > .left-container > .radio { -fx-background-color: -seeky-on-accent; }
+.context-menu .separator:horizontal .line { -fx-border-color: -seeky-line transparent transparent transparent; -fx-border-width: 1 0 0 0; }
+.combo-box-popup .list-view { -fx-background-color: -seeky-surface; -fx-border-color: -seeky-line; }
+.combo-box-popup .list-cell { -fx-background-color: -seeky-surface; -fx-text-fill: -seeky-ink; }
+.combo-box-popup .list-cell:hover, .combo-box-popup .list-cell:selected { -fx-background-color: -seeky-accent; -fx-text-fill: -seeky-on-accent; }
+.tooltip { -fx-background-color: -seeky-raised; -fx-text-fill: -seeky-ink; -fx-background-radius: 8; -fx-border-color: -seeky-line; -fx-border-radius: 8; -fx-padding: 6 10; -fx-font-size: 12.5px; }
+.root-pane .button.video-expand { -fx-background-color: rgba(0,0,0,0.55); -fx-border-color: transparent; }
+.root-pane .button.video-expand .icon { -fx-stroke: white; }
+
+/* ---- Polish (mesmo visual, mais acabado) ---- */
+/* Anel de foco do teclado e selecções na cor do tema (em vez do azul do Windows/Modena). */
+.root-pane, .dialog-pane, .context-menu { -fx-focus-color: -seeky-accent; -fx-faint-focus-color: transparent; -fx-accent: -seeky-accent; -fx-selection-bar: -seeky-accent; -fx-selection-bar-non-focused: -seeky-raised; }
+/* Uma só altura para os controlos que ficam lado a lado (botões, caixas de escolha, menus, campos). */
+.root-pane .button, .root-pane .menu-button, .root-pane .combo-box, .root-pane .text-field, .root-pane .date-picker { -fx-min-height: 38; }
+.root-pane .combo-box, .root-pane .menu-button { -fx-padding: 2 4; }
+.root-pane .menu-button.primary { -fx-padding: 4 12; }
+.root-pane .button.window-button { -fx-min-height: 34; }
+.root-pane .button.dot, .root-pane .button.heart, .root-pane .button.flat, .root-pane .combo-box .text-field, .root-pane .spinner .text-field, .root-pane .text-field.flash-input { -fx-min-height: -1; }
+.root-pane .note-tools .button, .root-pane .note-tools .menu-button { -fx-min-height: 32; }
+/* Ligações alinhadas ao texto à volta (sem o recuo de 4 px do Modena). */
+.root-pane .hyperlink { -fx-padding: 2 0; -fx-underline: false; }
+.root-pane .hyperlink:hover { -fx-underline: true; }
+.root-pane .hyperlink:visited { -fx-text-fill: -seeky-accent; }
+/* Tabelas (Ficheiros): sem as linhas brancas entre colunas; linhas com espaço e realce ao passar. */
+.root-pane .table-view { -fx-table-cell-border-color: transparent; -fx-table-header-border-color: -seeky-line; -fx-padding: 0; }
+.root-pane .table-view .column-header { -fx-border-color: transparent -seeky-line -seeky-line transparent; -fx-border-width: 0 1 1 0; -fx-padding: 6 4; }
+.root-pane .table-view .column-header .label { -fx-alignment: center-left; -fx-font-weight: bold; -fx-padding: 0 6; }
+.root-pane .table-view .filler { -fx-background-color: -seeky-raised; -fx-border-color: transparent transparent -seeky-line transparent; -fx-border-width: 0 0 1 0; }
+.root-pane .table-row-cell { -fx-cell-size: 36; -fx-border-color: transparent; }
+.root-pane .table-row-cell .table-cell { -fx-padding: 0 10; -fx-alignment: center-left; -fx-text-fill: -seeky-ink; -fx-border-color: transparent; }
+.root-pane .table-row-cell:empty, .root-pane .table-row-cell:empty:odd { -fx-background-color: transparent; }
+.root-pane .table-row-cell:filled:hover { -fx-background-color: -seeky-raised; }
+.root-pane .table-row-cell:filled:selected, .root-pane .table-row-cell:filled:selected:hover { -fx-background-color: -seeky-accent; }
+.root-pane .table-row-cell:selected .table-cell { -fx-text-fill: -seeky-on-accent; }
+.root-pane .table-view .placeholder .label { -fx-text-fill: -seeky-muted; }
+/* Listas simples: realce suave ao passar o rato, como as listas da biblioteca. */
+.root-pane .list-cell:filled:hover { -fx-background-color: -seeky-raised; }
+.root-pane .list-cell:filled:selected, .root-pane .list-cell:filled:selected:hover { -fx-background-color: -seeky-accent; -fx-text-fill: -seeky-on-accent; }
+/* (as listas da biblioteca, do Flash e dos resultados mantêm as suas regras próprias) */
+.root-pane .list-view.library-list .list-cell:filled:hover, .root-pane .list-view.library-list .list-cell:filled:selected, .root-pane .list-view.library-list .list-cell:filled:selected:hover { -fx-background-color: transparent; }
+.root-pane .list-view.library-list .list-cell.track-cell:filled:hover, .root-pane .list-view.library-list .list-cell.playing:filled, .root-pane .list-view.library-list .list-cell.playing:filled:hover { -fx-background-color: -seeky-raised; -fx-background-radius: 12; }
+.root-pane .list-view.library-list .list-cell.track-cell:filled:selected, .root-pane .list-view.library-list .list-cell.track-cell:filled:selected:hover { -fx-background-color: -seeky-accent, -seeky-raised; -fx-background-insets: 0, 1.5; -fx-background-radius: 12, 10.5; }
+/* Barra das notas: botões só com ícone quadrados; "Cor" à altura dos outros. */
+.root-pane .note-tools .button.icon-tool { -fx-padding: 5 8; -fx-min-width: 34; }
+.root-pane .note-tools .menu-button { -fx-padding: 0 2; -fx-min-height: 32; -fx-pref-height: 32; }
+.root-pane .note-tools .menu-button > .label { -fx-padding: 0 4 0 8; }
+/* 5.80 · Temas bíblicos */
+.topic-badge { -fx-background-color: -seeky-raised; -fx-background-radius: 20; -fx-text-fill: -seeky-accent !important; -fx-font-weight: bold; -fx-font-size: 14px; }
+.root-pane .list-view.library-list .list-cell.track-cell:selected .topic-badge { -fx-background-color: -seeky-accent; -fx-text-fill: -seeky-on-accent !important; }
+.topic-ref { -fx-text-fill: -seeky-accent !important; -fx-font-weight: bold; -fx-font-size: 16px; }
+.topic-text { -fx-text-fill: -seeky-ink !important; -fx-font-family: "Georgia", "Cambria", serif; -fx-font-size: 18px; -fx-line-spacing: 4; }
+.root-pane .button.topic-chip { -fx-background-radius: 18; -fx-border-radius: 18; -fx-padding: 6 14; }
+.root-pane .button.topic-chip:hover { -fx-border-color: -seeky-accent; }
+
+/* ===== 5.87 · Vidro líquido (como no telemóvel) ===== */
+/* Lente de vidro: desliza entre os separadores (DeskGlass) */
+.glass-lens { -fx-background-color: -seeky-lens; -fx-background-radius: 14; -fx-border-color: -seeky-rim -seeky-rim-low -seeky-rim-low -seeky-rim-low; -fx-border-width: 1; -fx-border-radius: 14;
+  -fx-effect: dropshadow(gaussian, -seeky-shade, 12, 0.1, 0, 2); }
+/* A barra lateral é uma folha de vidro; o escolhido fica na lente (sem fundo de cor) */
+.root-pane .nav { -fx-background-color: linear-gradient(to bottom, -seeky-glass, transparent 60%), -seeky-surface; -fx-border-color: transparent -seeky-line transparent transparent; }
+.root-pane .button.nav-item.selected, .nav-item.selected { -fx-background-color: transparent; -fx-text-fill: -seeky-ink; -fx-font-weight: bold; }
+.root-pane .button.nav-item.selected .icon, .nav-item.selected .icon { -fx-stroke: -seeky-ink; -fx-stroke-width: 2.0; }
+.root-pane .button.nav-item:hover { -fx-background-color: -seeky-glass; }
+.root-pane .button.nav-item.selected:hover { -fx-background-color: transparent; }
+/* Botões redondos: pequenas bolhas de vidro */
+.root-pane .button.round { -fx-background-color: linear-gradient(to bottom, -seeky-glass, transparent), -seeky-raised; -fx-border-color: -seeky-rim -seeky-line -seeky-line -seeky-line; -fx-border-width: 1;
+  -fx-background-radius: 22; -fx-border-radius: 22; -fx-effect: dropshadow(gaussian, -seeky-shade, 8, 0.05, 0, 1); }
+/* Separadores (chips): cápsula de vidro com lente branca no escolhido */
+.root-pane .toggle-button.chip { -fx-background-color: -seeky-glass; -fx-border-color: -seeky-rim-low; -fx-text-fill: -seeky-muted; }
+.root-pane .toggle-button.chip:hover { -fx-text-fill: -seeky-ink; }
+.root-pane .toggle-button.chip:selected { -fx-background-color: -seeky-lens; -fx-text-fill: -seeky-ink; -fx-border-color: -seeky-rim -seeky-rim-low -seeky-rim-low -seeky-rim-low;
+  -fx-effect: dropshadow(gaussian, -seeky-shade, 10, 0.1, 0, 2); }
+/* Barras de separadores e cápsulas de controlos em vidro */
+.glass-tabs, .glass-capsule { -fx-background-color: linear-gradient(to bottom, -seeky-glass, transparent 70%), -seeky-well; -fx-background-radius: 22;
+  -fx-border-color: -seeky-rim -seeky-line -seeky-line -seeky-line; -fx-border-width: 1; -fx-border-radius: 22; -fx-effect: dropshadow(gaussian, -seeky-shade, 14, 0.05, 0, 3); }
+/* a fila desliza na horizontal: sem sombra, que ficaria cortada na borda */
+.glass-tabs { -fx-effect: null; }
+.glass-tabs .glass-lens { -fx-background-radius: 18; -fx-border-radius: 18; }
+.root-pane .glass-tabs .toggle-button.chip, .root-pane .glass-tabs .toggle-button.chip:selected { -fx-background-color: transparent; -fx-border-color: transparent; -fx-effect: null; }
+.root-pane .glass-tabs .toggle-button.chip:selected { -fx-text-fill: -seeky-ink; -fx-font-weight: bold; }
+.root-pane .glass-capsule .button.round { -fx-background-color: transparent; -fx-border-color: transparent; -fx-effect: null; }
+.root-pane .glass-capsule .button.round:hover { -fx-background-color: -seeky-glass; }
+.root-pane .button.round.lens-button, .root-pane .glass-capsule .button.round.lens-button { -fx-background-color: -seeky-lens; -fx-border-color: -seeky-rim -seeky-rim-low -seeky-rim-low -seeky-rim-low;
+  -fx-effect: dropshadow(gaussian, -seeky-shade, 10, 0.1, 0, 2); -fx-padding: 10; }
+.now-playing { -fx-background-color: linear-gradient(to bottom, -seeky-glass, transparent 70%), -seeky-surface; -fx-border-color: -seeky-rim -seeky-line -seeky-line -seeky-line; -fx-effect: dropshadow(gaussian, -seeky-shade, 18, 0.05, 0, 4); }
+/* Menu lateral que alarga: barra de ícones, por cima do ecrã com o rato, ao lado quando fixado. */
+.root-pane .button.nav-item { -fx-padding: 8 13; }
+.nav.floating { -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.32), 24, 0, 4, 0); }
+.root-pane .nav-scroll, .root-pane .nav-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; -fx-background-insets: 0; -fx-border-color: transparent; -fx-padding: 0; }
+.nav-group { -fx-padding: 0 0 4 0; }
+.root-pane .button.nav-item.nav-child { -fx-font-size: 13.5px; -fx-text-fill: -seeky-muted; -fx-min-height: 34; -fx-padding: 6 13; }
+.nav-child .icon { -fx-stroke: -seeky-muted; }
+.root-pane .button.nav-item.nav-child:hover { -fx-text-fill: -seeky-ink; }
+.nav-child:hover .icon { -fx-stroke: -seeky-ink; }
+/* o escolhido está na lente de vidro: tinta normal, sem a cor de destaque por trás */
+.root-pane .button.nav-item.nav-child.selected { -fx-text-fill: -seeky-ink; }
+.nav-child.selected .icon { -fx-stroke: -seeky-ink; }
+.nav-arrow { -fx-cursor: hand; -fx-background-radius: 10; }
+.nav-arrow:hover { -fx-background-color: -seeky-line; }
+/* 5.89: Flash mais compacto; janela sem sombras interiores para responder depressa */
+.flash-panel .glass-lens, .root-pane.flash-panel .button.round { -fx-effect: null; }
+.flash-field { -fx-background-color: -seeky-well; -fx-background-radius: 22; -fx-border-color: -seeky-rim-low; -fx-border-radius: 22; }
+.flash-field .button.round { -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 5; }
+.root-pane.flash-panel .toggle-button.chip.small { -fx-padding: 6 10; }
+.root-pane.flash-panel .button.flat .icon { -fx-stroke: -seeky-muted; }
+
+/* 5.91: letra sem caixas; o verso cantado acende. */
+.root-pane .list-view.lyrics-view { -fx-background-color: transparent; -fx-border-color: transparent; }
+.root-pane .list-view.lyrics-view .list-cell, .root-pane .list-view.lyrics-view .list-cell:filled:hover, .root-pane .list-view.lyrics-view .list-cell:filled:selected, .root-pane .list-view.lyrics-view .list-cell:filled:selected:hover { -fx-background-color: transparent; -fx-border-color: transparent; -fx-text-fill: -seeky-ink; -fx-font-size: 17px; -fx-font-weight: bold; -fx-padding: 6 8; -fx-cursor: hand; }
+.root-pane .list-view.lyrics-view .list-cell.sung, .root-pane .list-view.lyrics-view .list-cell.sung:filled:hover, .root-pane .list-view.lyrics-view .list-cell.sung:filled:selected { -fx-font-size: 21px; }
+
+/* 5.92: leitor e pesquisa sem molduras. */
+.now-playing { -fx-background-color: transparent; -fx-border-color: -seeky-line transparent transparent transparent; -fx-border-radius: 0; -fx-background-radius: 0; -fx-effect: null; }
+.root-pane .now-playing .button.round { -fx-background-color: transparent; -fx-border-color: transparent; -fx-effect: null; }
+.root-pane .now-playing .button.round:hover, .root-pane .now-playing .button.round:focused { -fx-background-color: -seeky-raised; }
+.root-pane .now-playing .bare-controls .button.round.lens-button { -fx-background-color: -seeky-accent; -fx-border-color: transparent; }
+.root-pane .now-playing .bare-controls .button.round.lens-button .icon { -fx-stroke: -seeky-on-accent; }
+.root-pane .text-field.search-line, .flash-field { -fx-background-color: transparent; -fx-background-radius: 0; -fx-border-color: transparent transparent -seeky-muted transparent; -fx-border-width: 0 0 1 0; -fx-border-radius: 0; -fx-effect: null; }
+.root-pane .text-field.search-line { -fx-padding: 6 8 6 34; }
+.root-pane .text-field.search-line:focused { -fx-border-color: transparent transparent -seeky-accent transparent; -fx-border-width: 0 0 2 0; }
+
+/* 5.93: cartões, botões e listas sem contorno; só vidro. O contorno volta apenas para mostrar o foco do teclado. */
+.card, .bookcase, .comment-panel, .root-pane .note-page { -fx-background-color: linear-gradient(to bottom, -seeky-glass, transparent 70%), -seeky-surface; -fx-border-color: transparent; }
+.tile:hover { -fx-background-color: linear-gradient(to bottom, -seeky-glass, transparent 70%), -seeky-raised; -fx-border-color: transparent; }
+.root-pane .resume-card, .card.bubble-me { -fx-background-color: linear-gradient(to bottom, -seeky-glass, transparent 70%), -seeky-raised; }
+.root-pane .button.secondary, .root-pane .menu-button, .root-pane .combo-box, .root-pane .button.topic-chip, .root-pane .bible-capsule, .doc-chip, .focus-bar { -fx-background-color: linear-gradient(to bottom, -seeky-glass, transparent), -seeky-well; -fx-border-color: transparent; -fx-background-radius: 20; -fx-border-radius: 20; }
+.root-pane .button.secondary:hover, .root-pane .menu-button:hover, .root-pane .combo-box:hover, .root-pane .button.topic-chip:hover { -fx-background-color: -seeky-line; -fx-border-color: transparent; }
+.root-pane .button.secondary:focused, .root-pane .menu-button:focused, .root-pane .combo-box:focused, .root-pane .button.topic-chip:focused { -fx-border-color: -seeky-accent; }
+.root-pane .menu-button.primary, .root-pane .menu-button.primary:hover { -fx-background-color: -seeky-accent; }
+.root-pane .button.round { -fx-border-color: transparent; }
+.root-pane .button.round:focused { -fx-border-color: -seeky-accent; }
+.root-pane .list-view { -fx-border-color: transparent; }
+.root-pane .button.nav-item.resume { -fx-border-color: transparent; -fx-background-color: -seeky-glass; }
+.flat-row { -fx-background-color: transparent; -fx-background-radius: 14; }
+.flat-row.tile:hover { -fx-background-color: -seeky-raised; }
+.root-pane .table-view { -fx-background-color: transparent; -fx-border-color: transparent; }
+.root-pane .table-view .table-row-cell { -fx-background-color: transparent; }
+.root-pane .table-view .table-row-cell:filled:hover { -fx-background-color: -seeky-raised; }
+.root-pane .table-view .table-row-cell:filled:selected { -fx-background-color: -seeky-accent; }
+.root-pane .table-view .column-header, .root-pane .table-view .column-header-background, .root-pane .table-view .filler { -fx-background-color: transparent; -fx-border-color: transparent transparent -seeky-line transparent; -fx-border-width: 0 0 1 0; }
+
+/* 5.94: Flash sem caixas nos resultados */
+.flash-panel { -fx-border-color: -seeky-line; }
+.flash-panel .track-cell .badge, .root-pane.flash-panel .track-cell .button { -fx-background-color: transparent; -fx-border-color: transparent; -fx-effect: null; }
+.root-pane.flash-panel .track-cell .button:hover, .root-pane.flash-panel .track-cell .button:focused { -fx-background-color: -seeky-line; }

@@ -1,0 +1,34 @@
+package mz.bam.seeky.android;
+import android.app.*;import android.content.*;import android.net.Uri;import android.os.*;import android.view.*;import android.widget.*;import android.text.*;import java.util.*;
+/** The same compact search remains usable when Android Go denies overlays. */
+public final class FlashSearchActivity extends Activity {
+ final Handler main=new Handler(Looper.getMainLooper());final LatestWork work=new LatestWork();Catalog db;EditText input;TextView status;ListView list;FlashPanelView panel;CancellationSignal cancel;List<Catalog.Entry> entries=new ArrayList<>();boolean dead;int serial;String category="Tudo";
+ final Runnable search=this::search;final CatalogEvents.Listener changes=s->{main.removeCallbacks(search);main.postDelayed(search,300);};
+ protected void attachBaseContext(Context c){super.attachBaseContext(AppLanguage.wrap(c));}
+ void openApp(boolean folders){startActivity(new Intent(this,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra("open_explorer",folders));finish();}
+ public void onCreate(Bundle b){
+  super.onCreate(b);AppPalette p=AppPalette.of(this);db=new Catalog(getApplicationContext());SystemBars.paint(this,p.surface,p.surface);getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);getWindow().getDecorView().setSystemUiVisibility(p.light?View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR:0);
+  panel=new FlashPanelView(this,new FlashPanelView.Actions(){
+   public void close(){finish();}public void open(){openApp(false);}public void stop(){getSharedPreferences("seeky",0).edit().putBoolean("float_enabled",false).apply();if(QuickSearchService.running)startService(new Intent(FlashSearchActivity.this,QuickSearchService.class).setAction(QuickSearchService.STOP));finish();}
+   public void sizesChanged(){if(list!=null)((BaseAdapter)list.getAdapter()).notifyDataSetChanged();}
+   public void folders(){openApp(true);}public void mode(boolean flash){getSharedPreferences("seeky",0).edit().putBoolean("flash_mode",flash).apply();panel.setMode(flash,false);search();}
+   public void category(String name){category=name;panel.setCategory(name);search();}
+   public void file(Catalog.Entry e,String what){if(what.equals(FlashFiles.OPEN))openFile(e);else FlashFiles.start(FlashSearchActivity.this,what,e);}
+   public void passage(){String q=input.getText().toString().trim();try{startActivity(PassageActivity.lookup(FlashSearchActivity.this,BibleReferences.lookup(q)!=null||BibleFinder.looksLikeWords(q)?q:""));}catch(Exception e){AppDiagnostics.record(FlashSearchActivity.this,"flash-lookup",e);}}
+  });
+  panel.setBackgroundColor(p.surface);panel.setFitsSystemWindows(Build.VERSION.SDK_INT<35);panel.setMode(getSharedPreferences("seeky",0).getBoolean("flash_mode",true),false);input=panel.input;status=panel.status;list=new ListView(this);list.setDivider(new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));list.setTag(UiSpacing.FLAT);list.setDividerHeight(0);
+  list.setAdapter(new BaseAdapter(){public int getCount(){return entries.size();}public Object getItem(int n){return entries.get(n);}public long getItemId(int n){return n;}public View getView(int n,View old,ViewGroup group){FileRowView row=old instanceof FileRowView?(FileRowView)old:new FileRowView(FlashSearchActivity.this,(e,v)->{});row.dense=true;row.bind(entries.get(n),p.tint,p.ink,p.muted,p.accent,true,input.getText().toString());panel.row(row,null);return row;}});
+  list.setOnItemClickListener((parent,v,n,id)->openFile(entries.get(n)));list.setOnItemLongClickListener((parent,v,n,id)->{panel.showOptions(entries.get(n));return true;});
+  panel.stage.removeView(panel.scroll);panel.stage.addView(list,0,new FrameLayout.LayoutParams(-1,-1));
+  TextView signature=new TextView(this);signature.setText("Haidoy Carlos Mautempo");signature.setTextColor(p.muted);signature.setTextSize(10);signature.setGravity(Gravity.CENTER);panel.addView(signature);setContentView(panel);panel.addOnLayoutChangeListener((v,left,top,right,bottom,oldLeft,oldTop,oldRight,oldBottom)->panel.compact(bottom-top<PlusUi.dp(this,QuickSearchService.PANEL_TIGHT)));
+  if(Build.VERSION.SDK_INT>=35)panel.setOnApplyWindowInsetsListener((v,insets)->{android.graphics.Insets bars=insets.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());panel.setPadding(PlusUi.dp(this,12)+bars.left,PlusUi.dp(this,12)+bars.top,PlusUi.dp(this,12)+bars.right,PlusUi.dp(this,10)+bars.bottom);return insets;});
+  input.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int a,int c,int f){}public void onTextChanged(CharSequence s,int a,int b,int c){serial++;if(cancel!=null)cancel.cancel();work.cancel();main.removeCallbacks(search);main.postDelayed(search,80);}public void afterTextChanged(Editable e){}});
+  input.setOnEditorActionListener((v,action,event)->{if(action==android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH){main.removeCallbacks(search);search();((android.view.inputmethod.InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(input.getWindowToken(),0);return true;}return false;});
+ }
+ void openFile(Catalog.Entry e){try{startActivity(new Intent(this,ReaderActivity.class).setDataAndType(Uri.parse(e.uri),MediaFormats.mime(e.name,e.mime)).putExtra("name",e.name));}catch(Exception error){AppDiagnostics.record(this,"flash-open",error);}}
+ @Override public void onBackPressed(){if(!panel.closeOptions())super.onBackPressed();}
+ protected void onStart(){super.onStart();CatalogEvents.add(changes);search();}
+ protected void onStop(){CatalogEvents.remove(changes);serial++;main.removeCallbacks(search);if(cancel!=null)cancel.cancel();work.cancel();super.onStop();}
+ void search(){if(dead)return;FlashPassages.update(this,panel,input.getText().toString(),intent->{try{startActivity(intent);}catch(Exception e){AppDiagnostics.record(this,"flash-passage",e);}});String query=input.getText().toString(),filter=category;boolean quick=getSharedPreferences("seeky",0).getBoolean("flash_mode",true);int id=++serial;if(cancel!=null)cancel.cancel();CancellationSignal token=new CancellationSignal();cancel=token;work.submit(g->{try{List<Catalog.Entry> found=quick||query.trim().isEmpty()?db.flash(query,filter,token):db.query(query,filter,false,false,0,30,0,0,"",token);main.post(()->{if(dead||id!=serial)return;entries=found;((BaseAdapter)list.getAdapter()).notifyDataSetChanged();status.setText(query.trim().isEmpty()?AppLanguage.text(this,"Recentes"):found.size()+" "+AppLanguage.text(this,found.size()==1?"resultado":"resultados"));});}catch(OperationCanceledException ignored){}catch(Exception e){main.post(()->{if(!dead&&id==serial)status.setText(AppLanguage.text(this,"Pasta indisponível"));});}});}
+ protected void onDestroy(){dead=true;main.removeCallbacksAndMessages(null);work.close(db::close);super.onDestroy();}
+}
