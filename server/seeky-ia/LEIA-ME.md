@@ -31,3 +31,4 @@ Pelo computador, em vez do botão: `npx wrangler login`, `npx wrangler deploy` e
   facturação activa e um limite de gastos.
 - Só passam pedidos de texto `generateContent` para os modelos em `MODELS`.
 - Quem usa a sua própria chave continua a falar directamente com a Google.
+ok
