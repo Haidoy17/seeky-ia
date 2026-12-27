@@ -32,3 +32,5 @@ Pelo computador, em vez do botão: `npx wrangler login`, `npx wrangler deploy` e
 - Só passam pedidos de texto `generateContent` para os modelos em `MODELS`.
 - Quem usa a sua própria chave continua a falar directamente com a Google.
 ok
+
+Este repositório é publicado pelo Cloudflare com a pasta raiz (Root directory) `server/seeky-ia`.
